@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordCrafters Bookstore</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <header>
+        <nav class="main-nav">
+            <div class="logo">
+                <h1>WordCrafters</h1>
+            </div>
+            <div class="nav-links">
+                <button id="customerBtn" class="nav-btn active">Customer</button>
+                <button id="librarianBtn" class="nav-btn">Librarian</button>
+                <div id="authSection" class="auth-section">
+                    <span id="welcomeText" class="welcome-text"></span>
+                    <button id="logoutBtn" class="btn-logout">Logout</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Login Section -->
+        <section id="loginSection" class="section active">
+            <div class="login-container">
+                <h2>Login to WordCrafters</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" required placeholder="Enter 'customer' or 'librarian'">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" required placeholder="Enter password">
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <div class="login-help">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Customer - Username: customer, Password: 1234</p>
+                    <p>Librarian - Username: librarian, Password: 1234</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Interface -->
+        <section id="customerSection" class="section">
+            <nav class="customer-nav">
+                <button id="browseBtn" class="tab-btn active">Browse Books</button>
+                <div class="tab-btn-container">
+                    <button id="ordersBtn" class="tab-btn">My Orders</button>
+                    <span id="ordersCount" class="tab-count">0</span>
+                </div>
+                <div class="tab-btn-container">
+                    <button id="reviewsBtn" class="tab-btn">My Reviews</button>
+                    <span id="myReviewsCount" class="tab-count">0</span>
+                </div>
+                <div class="cart-icon">
+                    <span>🛒</span>
+                    <span id="cartCount" class="cart-count">0</span>
+                </div>
+            </nav>
+
+            <!-- Browse Books Tab -->
+            <div id="browseTab" class="tab-content active">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search books...">
+                    <button id="searchBtn">Search</button>
+                </div>
+                <div class="filters">
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="non-fiction">Non-Fiction</option>
+                        <option value="mystery">Mystery</option>
+                        <option value="romance">Romance</option>
+                        <option value="sci-fi">Science Fiction</option>
+                    </select>
+                    <select id="sortBy">
+                        <option value="title">Sort by Title</option>
+                        <option value="price">Sort by Price</option>
+                        <option value="rating">Sort by Rating</option>
+                    </select>
+                </div>
+                <div id="booksList" class="books-grid"></div>
+            </div>
+
+            <!-- My Orders Tab -->
+            <div id="ordersTab" class="tab-content">
+                <h2>My Orders</h2>
+                <div class="order-filters">
+                    <button class="filter-btn active" data-status="all">All Orders</button>
+                    <button class="filter-btn" data-status="pending">Pending</button>
+                    <button class="filter-btn" data-status="processing">Processing</button>
+                    <button class="filter-btn" data-status="shipped">Shipped</button>
+                    <button class="filter-btn" data-status="delivered">Delivered</button>
+                </div>
+                <div id="ordersList" class="orders-list"></div>
+            </div>
+
+            <!-- My Reviews Tab -->
+            <div id="reviewsTab" class="tab-content">
+                <h2>My Reviews</h2>
+                <div id="myReviewsList" class="reviews-list"></div>
+            </div>
+        </section>
+
+        <!-- Librarian Interface -->
+        <section id="librarianSection" class="section">
+            <nav class="librarian-nav">
+                <button id="booksManagementBtn" class="tab-btn active">Manage Books</button>
+                <div class="tab-btn-container">
+                    <button id="salesManagementBtn" class="tab-btn">Manage Sales</button>
+                    <span id="salesCount" class="tab-count">0</span>
+                </div>
+                <div class="tab-btn-container">
+                    <button id="reviewsManagementBtn" class="tab-btn">Customer Reviews</button>
+                    <span id="allReviewsCount" class="tab-count">0</span>
+                </div>
+            </nav>
+
+            <!-- Books Management Tab -->
+            <div id="booksManagementTab" class="tab-content active">
+                <div class="management-header">
+                    <h2>Books Management</h2>
+                    <button id="addBookBtn" class="btn-primary">Add New Book</button>
+                </div>
+                <div class="management-filters">
+                    <input type="text" id="bookSearchInput" placeholder="Search books...">
+                    <select id="bookCategoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="non-fiction">Non-Fiction</option>
+                        <option value="mystery">Mystery</option>
+                        <option value="romance">Romance</option>
+                        <option value="sci-fi">Science Fiction</option>
+                    </select>
+                </div>
+                <div id="booksTable" class="data-table"></div>
+            </div>
+
+            <!-- Sales Management Tab -->
+            <div id="salesManagementTab" class="tab-content">
+                <div class="management-header">
+                    <h2>Sales Management</h2>
+                    <button id="addSaleBtn" class="btn-primary">Record New Sale</button>
+                </div>
+                <div class="management-filters">
+                    <input type="text" id="saleSearchInput" placeholder="Search sales...">
+                    <select id="saleStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                    </select>
+                </div>
+                <div id="salesTable" class="data-table"></div>
+            </div>
+
+            <!-- Reviews Management Tab -->
+            <div id="reviewsManagementTab" class="tab-content">
+                <h2>Customer Reviews</h2>
+                <div class="management-filters">
+                    <select id="reviewRatingFilter">
+                        <option value="">All Ratings</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+                <div id="allReviewsList" class="reviews-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Book Details/Add to Cart -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="bookDetails"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Books -->
+    <div id="bookFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="bookFormTitle">Add New Book</h2>
+            <form id="bookForm">
+                <input type="hidden" id="bookId">
+                <div class="form-group">
+                    <label for="bookTitle">Title:</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Author:</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookCategory">Category:</label>
+                    <select id="bookCategory" required>
+                        <option value="fiction">Fiction</option>
+                        <option value="non-fiction">Non-Fiction</option>
+                        <option value="mystery">Mystery</option>
+                        <option value="romance">Romance</option>
+                        <option value="sci-fi">Science Fiction</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookPrice">Price ($):</label>
+                    <input type="number" id="bookPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookStock">Stock:</label>
+                    <input type="number" id="bookStock" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookDescription">Description:</label>
+                    <textarea id="bookDescription" rows="4"></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Save Book</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('bookFormModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Sales -->
+    <div id="saleFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="saleFormTitle">Record New Sale</h2>
+            <form id="saleForm">
+                <input type="hidden" id="saleId">
+                <div class="form-group">
+                    <label for="customerName">Customer Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Customer Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="saleBookId">Book:</label>
+                    <select id="saleBookId" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="saleQuantity">Quantity:</label>
+                    <input type="number" id="saleQuantity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="saleStatus">Status:</label>
+                    <select id="saleStatus" required>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Save Sale</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('saleFormModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Writing Reviews -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Write a Review</h2>
+            <form id="reviewForm">
+                <input type="hidden" id="reviewBookId">
+                <div class="form-group">
+                    <label for="reviewRating">Rating:</label>
+                    <select id="reviewRating" required>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4 Stars</option>
+                        <option value="3">3 Stars</option>
+                        <option value="2">2 Stars</option>
+                        <option value="1">1 Star</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reviewText">Review:</label>
+                    <textarea id="reviewText" rows="4" required></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                    <button type="button" class="btn-secondary" onclick="closeModal('reviewModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
